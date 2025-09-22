@@ -1,11 +1,11 @@
 
 # 📦 PlaceOrder Method – Documentation
-📖 Overview
+## 📖 Overview
 
 The PlaceOrder method is a core part of the e-commerce ordering system.
 It ensures that customer orders are validated, stock is updated correctly, and all changes are safely stored in the database.
 
-⚠️ Issues in the Original Implementation
+## ⚠️ Issues in the Original Implementation
 
 Repeated Database Calls – each product is fetched twice.
 
@@ -17,7 +17,7 @@ No Concurrency Control – risk of overselling when multiple users order at the 
 
 No Async – not scalable under high load.
 
-✅ Improvements Applied
+## ✅ Improvements Applied
 
 Dictionary Caching – fetch all products once, reuse them.
 
@@ -29,7 +29,7 @@ Bulk Operations – batch insert/update for better performance.
 
 Async/Await – improves scalability and responsiveness.
 
-🔄 Commit vs Rollback
+## 🔄 Commit vs Rollback
 
 Commit: Confirms and saves all changes permanently if all steps succeed.
 
@@ -47,7 +47,7 @@ Rollback: Cancels all changes if any step fails, keeping the database consistent
 │ If ANY fail → Rollback ❌   │
 └─────────────────────────────┘
 
-🛠️ Final Optimized Code (C# / EF Core)
+## 🛠️ Final Optimized Code (C# / EF Core)
 public async Task PlaceOrderAsync(List<OrderItemDTO> items, int uid)
 {
     using (var scope = new TransactionScope(TransactionScopeAsyncFlowOption.Enabled))
